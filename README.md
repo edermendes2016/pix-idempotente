@@ -23,6 +23,10 @@ make test
 
 Arquitetura, decisões técnicas, detalhes de idempotência, devolução, Oráculo e teste de carga estão na [wiki](../../wiki).
 
+## Post
+
+A história por trás do projeto está no blog: [Um Pix que não duplica](https://edermendes2016.github.io/portfolio/blog/posts/pix-idempotente.html).
+
 ## Licença
 
 [MIT](LICENSE)
