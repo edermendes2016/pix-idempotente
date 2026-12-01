@@ -1,0 +1,4 @@
+domain_name         = "pix.seudominio.dev"
+acm_certificate_arn = "arn:aws:acm:sa-east-1:123456789012:certificate/xxxx"
+api_image           = "123456789012.dkr.ecr.sa-east-1.amazonaws.com/pix-api:1.0.0"
+web_image           = "123456789012.dkr.ecr.sa-east-1.amazonaws.com/pix-web:1.0.0"

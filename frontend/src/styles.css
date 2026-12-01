@@ -1,0 +1,54 @@
+:root {
+  --bg: #07110d; --panel: #0d1b15; --line: #1d3329; --text: #d6efe2; --muted: #7c9a8b;
+  --green: #3ddc84; --amber: #f5b942; --red: #ff6b6b;
+  font-family: "Inter", system-ui, sans-serif; color: var(--text); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.page { max-width: 1280px; margin: 0 auto; padding: 28px 24px 40px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 30px; letter-spacing: -0.5px; }
+h1 span { color: var(--green); }
+.sub { margin: 6px 0 0; color: var(--muted); }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+.badge.ok { color: var(--green); border-color: #1f5a3c; }
+.badge.err { color: var(--red); border-color: #6b2a2a; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 22px 0; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.kpi span { color: var(--muted); font-size: 13px; display: block; }
+.kpi b { font-size: 26px; font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; overflow: auto; max-height: 440px; }
+.panel h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 12px; }
+.oracle { border-color: #1f5a3c; box-shadow: 0 0 0 1px #10301f inset; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+td { padding: 7px 4px; border-bottom: 1px solid #12241c; vertical-align: middle; }
+td small { display: block; color: var(--muted); font-size: 12px; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mono, code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; }
+.tag { font-size: 11px; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; margin-left: 6px; color: var(--muted); }
+.tag.ok { color: var(--green); } .tag.warn { color: var(--amber); } .tag.err { color: var(--red); }
+.form { display: grid; gap: 12px; }
+label { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+input, select { background: #08140f; border: 1px solid var(--line); color: var(--text); border-radius: 8px; padding: 9px 10px; font: inherit; }
+.key { color: var(--green); word-break: break-all; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+button { background: var(--green); color: #04130b; border: 0; border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+button.danger { background: var(--red); color: #1b0606; }
+button:hover { filter: brightness(1.1); }
+.console, .alerts, .audit { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 13px; }
+.console li { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.console time { color: var(--muted); margin-right: 6px; }
+.console .ok { color: var(--green); } .console .warn { color: var(--amber); } .console .err { color: var(--red); }
+.alerts li { border-left: 3px solid var(--line); padding: 6px 10px; background: #0a1611; border-radius: 6px; }
+.alerts li.warn { border-color: var(--amber); } .alerts li.critical { border-color: var(--red); } .alerts li.info { border-color: var(--green); }
+.alerts p { margin: 4px 0 6px; color: var(--muted); }
+.audit li { display: flex; gap: 8px; align-items: baseline; }
+.audit code { margin-left: auto; color: var(--muted); }
+.seq { color: var(--muted); }
+.muted { color: var(--muted); }
+footer { margin-top: 24px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 900px) { .grid, .kpis { grid-template-columns: 1fr; } }

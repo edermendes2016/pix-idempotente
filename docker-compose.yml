@@ -1,0 +1,63 @@
+# Sobe tudo com:  docker compose up --build
+#   Painel:  http://localhost:8080      API/OpenAPI: http://localhost:8000/docs
+# Teste de carga: docker compose --profile load up locust  ->  http://localhost:8089
+name: pix-idempotente
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgresql+psycopg://pix:${POSTGRES_PASSWORD:-pix-dev-only}@postgres:5432/pix
+  REDIS_URL: redis://redis:6379/0
+  AUDIT_SIGNING_KEY: ${AUDIT_SIGNING_KEY:-dev-only-audit-key}
+  SEED_ACCOUNTS: "50"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pix
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pix-dev-only}
+      POSTGRES_DB: pix
+    command: ["postgres", "-c", "max_connections=300"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pix -d pix"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment: *backend-env
+    ports: ["127.0.0.1:8000:8000"]   # só no localhost da sua máquina
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  oracle:
+    build: ./backend
+    command: ["python", "-m", "app.oracle.worker"]
+    environment: *backend-env
+    depends_on:
+      api: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [api]
+
+  locust:
+    build: ./loadtest
+    profiles: ["load"]
+    command: ["-f", "/mnt/locust/locustfile.py", "--host", "http://api:8000"]
+    ports: ["127.0.0.1:8089:8089"]
+    depends_on: [api]
+
+volumes:
+  pgdata:
